@@ -12,8 +12,6 @@
 /src/proxy.ts                       @robertyates
 /src/proxy.public-routes.ts         @robertyates
 /scripts/check-proxy-coverage.ts    @robertyates
-# A rewrite or a module alias here would take a request, or the gate's own code, round the gate.
-/next.config.ts                     @robertyates
 # Tenant isolation: the one file that opens the database, and the lint config that fences it.
 /src/db/tenant-db.ts                @robertyates
 /eslint.config.mjs                  @robertyates

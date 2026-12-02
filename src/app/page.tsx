@@ -1,4 +1,5 @@
-import { addNote, deleteNote, signOut } from "@/app/actions";
+import { addNote, deleteNote } from "@/app/actions";
+import { signOut } from "@/app/login/actions";
 import { dbFor } from "@/db/tenant-db";
 import { currentUser } from "@/lib/current-user";
 
