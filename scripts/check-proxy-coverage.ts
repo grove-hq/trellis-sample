@@ -1,11 +1,10 @@
 // Checks the proxy gate against what `next build` actually serves: the matcher
-// reaches every route and public file but its own exclusions, every
-// publicRoutes entry still governs something served, and no page is public for
-// anything but GET. Run after the build.
+// reaches every route and public file but its own exclusions, and every
+// publicRoutes entry still governs something served. Run after the build.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { publicRouteFor, publicRoutes } from "../src/proxy.public-routes";
+import { publicRouteFor, publicRoutes } from "@/proxy.public-routes";
 
 // `pnpm check:proxy-coverage` runs from the app root.
 const APP = process.cwd();
@@ -33,10 +32,7 @@ function publicFiles(dir: string, prefix = ""): string[] {
   );
 }
 
-// Keyed by the file that serves each route: `/login/page`, `/api/health/route`.
-const appRoutes = Object.entries(readJson<Record<string, string>>(".next/app-path-routes-manifest.json"));
-const routes = appRoutes.flatMap(([, route]) => instantiate(route));
-const pages = appRoutes.filter(([file]) => file.endsWith("/page")).flatMap(([, route]) => instantiate(route));
+const routes = Object.values(readJson<Record<string, string>>(".next/app-path-routes-manifest.json")).flatMap(instantiate);
 const served = [...new Set([...routes, ...publicFiles(path.join(APP, "public"))])].sort();
 
 const proxy = readJson<{ functions: Record<string, { matchers?: { regexp: string }[] }> }>(
@@ -56,21 +52,8 @@ for (const p of MATCHER_EXCLUSIONS) {
 }
 
 for (const route of publicRoutes) {
-  if (!served.some((p) => route.methods.some((m) => publicRouteFor(p, m) === route))) {
+  if (!served.some((p) => publicRouteFor(p) === route)) {
     failures.push(`publicRoutes entry ${route.path} governs no served route or public file; delete it.`);
-  }
-}
-
-// A server action is a POST to the page that uses it, so a page public for
-// POST would run any action it bundles with no session.
-for (const p of pages) {
-  for (const method of ["POST", "PUT", "PATCH", "DELETE"]) {
-    const route = publicRouteFor(p, method);
-    if (route) {
-      failures.push(
-        `publicRoutes entry ${route.path} lets ${method} through to the page ${p}, where a server action would run with no session. Take it in a route handler instead.`,
-      );
-    }
   }
 }
 

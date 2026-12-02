@@ -11,24 +11,19 @@ pnpm dev
 
 Then open http://localhost:3000 and sign in as one of the demo users.
 
-The login is a stand-in: it has no password and signs the session cookie with a key that lasts until the server stops. Set `SESSION_SECRET` where the app runs as more than one process. A real app puts its auth provider's session check in `src/proxy.ts` and its sign-in in `src/app/api/login/`.
+The login is a stand-in: it has no password and signs the session cookie with a key that lasts until the server stops. A real app puts its auth provider in `src/lib/session.ts` and `src/app/login/`.
 
 ## Patterns
 
 ### Authentication
 
-Every request is refused unless it carries a session this server signed, or its path and method are on a short public list.
+Every request is refused unless it carries a valid session or its path is on a short public list.
 
-- `src/proxy.ts` is the one gate in front of every route. It refuses by default. The session check lives in it, so the gate rests on no other file of the app.
-- `src/proxy.public-routes.ts` is the public list. Each entry names its methods and says why it is public.
-- `scripts/check-proxy-coverage.ts` runs after the build. It fails if the gate's matcher skips a route the build serves, if a public entry no longer matches any route, or if a page is public for anything but GET.
-- `next.config.ts` can send a request, or the gate's own imports, somewhere else.
+- `src/proxy.ts` is the one gate in front of every route. It refuses by default.
+- `src/proxy.public-routes.ts` is the public list. Each entry says why it is public.
+- `scripts/check-proxy-coverage.ts` runs after the build. It fails if the gate's matcher skips a route the build serves, or if a public entry no longer matches any route.
 
-All four files are in [the frame](#the-frame): the part of this pattern a human owns.
-
-The gate answers one question: did this server sign this session? Who the user is, and what they may read, comes after it, in [tenant isolation](#tenant-isolation).
-
-Sign-in is a route handler and not a server action. A server action is a POST to the page that uses it, so a public page that took a POST would run its actions with no session.
+All three files are in [the frame](#the-frame): the part of this pattern a human owns.
 
 ### Tenant isolation
 
