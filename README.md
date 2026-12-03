@@ -50,10 +50,9 @@ node scripts/trellis/ratify.mjs <pr>                # lists the changes and prin
 node scripts/trellis/ratify.mjs <pr> --sign <code>  # asks for a fingerprint and posts the signature
 ```
 
-Two files in `.trellis/` cover what a whole-file rule cannot:
+The build's inputs are in the frame too: `tsconfig.json`, `package.json`, `pnpm-workspace.yaml` and `pnpm-lock.yaml`. A path alias, or a dependency swapped or patched, would change the code the gate and the fence import.
 
-- `banned-text.json` bans `eslint-disable` on added lines, since a disable comment switches the import fence off.
-- `json-pins.json` pins the `lint` and `check:proxy-coverage` scripts in `package.json`, which are what CI runs.
+`.trellis/banned-text.json` covers what a whole-file rule cannot: it bans `eslint-disable` on added lines, since a disable comment switches the import fence off.
 
 The check, the signing command and the two workflows are copied from Trellis's [framework](https://github.com/grove-hq/trellis/blob/main/docs/framework.md) into `scripts/trellis/` and `.github/workflows/`. They are in the frame too.
 
