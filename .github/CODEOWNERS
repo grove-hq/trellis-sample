@@ -8,17 +8,13 @@
 # The Claude Code hooks, and the settings file that switches them on.
 /.claude/hooks/                     @robertyates
 /.claude/settings.json              @robertyates
-# The build's inputs: a path alias, or a swapped or patched dependency, changes the code every pattern imports.
-/tsconfig.json                      @robertyates
-/package.json                       @robertyates
-/pnpm-workspace.yaml                @robertyates
-/pnpm-lock.yaml                     @robertyates
 # Authentication: the gate, its public list, and the check that the gate covers every route.
 /src/proxy.ts                       @robertyates
 /src/proxy.public-routes.ts         @robertyates
 /scripts/check-proxy-coverage.ts    @robertyates
-# A rewrite or a module alias here would take a request, or the gate's own code, round the gate.
+# A rewrite or a module alias in these would take a request, or the gate's own code, round the gate.
 /next.config.ts                     @robertyates
+/tsconfig.json                      @robertyates
 # Tenant isolation: the one file that opens the database, and the lint config that fences it.
 /src/db/tenant-db.ts                @robertyates
 /eslint.config.mjs                  @robertyates

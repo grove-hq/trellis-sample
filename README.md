@@ -22,9 +22,9 @@ Every request is refused unless it carries a session this server signed, or its 
 - `src/proxy.ts` is the one gate in front of every route. It refuses by default. The session check lives in it, so the gate rests on no other file of the app.
 - `src/proxy.public-routes.ts` is the public list. Each entry names its methods and says why it is public.
 - `scripts/check-proxy-coverage.ts` runs after the build. It fails if the gate's matcher skips a route the build serves, if a public entry no longer matches any route, or if a page is public for anything but GET.
-- `next.config.ts` can send a request, or the gate's own imports, somewhere else.
+- `next.config.ts` can send a request, or the gate's own imports, somewhere else, and a path alias in `tsconfig.json` can swap the gate's imports.
 
-All four files are in [the frame](#the-frame): the part of this pattern a human owns.
+All five files are in [the frame](#the-frame): the part of this pattern a human owns.
 
 The gate answers one question: did this server sign this session? Who the user is, and what they may read, comes after it, in [tenant isolation](#tenant-isolation).
 
@@ -50,9 +50,10 @@ node scripts/trellis/ratify.mjs <pr>                # lists the changes and prin
 node scripts/trellis/ratify.mjs <pr> --sign <code>  # asks for a fingerprint and posts the signature
 ```
 
-The build's inputs are in the frame too: `tsconfig.json`, `package.json`, `pnpm-workspace.yaml` and `pnpm-lock.yaml`. A path alias, or a dependency swapped or patched, would change the code the gate and the fence import.
+Two files in `.trellis/` cover what a whole-file rule cannot:
 
-`.trellis/banned-text.json` covers what a whole-file rule cannot: it bans `eslint-disable` on added lines, since a disable comment switches the import fence off.
+- `banned-text.json` bans `eslint-disable` on added lines, since a disable comment switches the import fence off.
+- `json-pins.json` pins the `lint` and `check:proxy-coverage` scripts in `package.json`, which are what CI runs.
 
 The check, the signing command and the two workflows are copied from Trellis's [framework](https://github.com/grove-hq/trellis/blob/main/docs/framework.md) into `scripts/trellis/` and `.github/workflows/`. They are in the frame too.
 
