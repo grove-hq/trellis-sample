@@ -22,9 +22,9 @@ Every request is refused unless it carries a session this server signed, or its 
 - `src/proxy.ts` is the one gate in front of every route. It refuses by default. The session check lives in it, so the gate rests on no other file of the app.
 - `src/proxy.public-routes.ts` is the public list. Each entry names its methods and says why it is public.
 - `scripts/check-proxy-coverage.ts` runs after the build. It fails if the gate's matcher skips a route the build serves, if a public entry no longer matches any route, or if a page is public for anything but GET.
-- `next.config.ts` can send a request, or the gate's own imports, somewhere else.
+- `next.config.ts` can send a request, or the gate's own imports, somewhere else, and a path alias in `tsconfig.json` can swap the gate's imports.
 
-All four files are in [the frame](#the-frame): the part of this pattern a human owns.
+All five files are in [the frame](#the-frame): the part of this pattern a human owns.
 
 The gate answers one question: did this server sign this session? Who the user is, and what they may read, comes after it, in [tenant isolation](#tenant-isolation).
 
