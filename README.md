@@ -41,6 +41,25 @@ Both files are in [the frame](#the-frame).
 
 The database is SQLite in memory. It is created and seeded with demo data from `src/db/seed.ts` when the server starts, and resets when it stops.
 
+### UI tokens
+
+Every color and every measurement in the UI comes from the design system.
+
+- `src/styles/tokens.css` is the token set: Tailwind's spacing and type scales, with its default palette switched off and the app's own colors and radii in its place. It is the only stylesheet.
+- `src/styles/token-exceptions.json` lists the few classes that hold a value no token gives, each with the reason it is allowed. Today all of them come from the official shadcn components, kept as generated.
+- `eslint.config.mjs` runs [`@shadcn/lint`](https://github.com/shadcn-ui/lint) over the code. It fails on a raw color or an arbitrary value in a class or a string, an inline style that sets a property, a class Tailwind cannot generate, and a component class it cannot read. It also fails on any other stylesheet, on an exception with no reason, and on an exception no code uses.
+- `components.json` tells the linter where the token set is.
+
+All four files are in [the frame](#the-frame). Design owns the token set and its exceptions, and engineering owns the rule; either signature clears a change to the first two.
+
+It does not cover:
+
+- A value on Tailwind's scale that the design does not use, such as `p-13` or `z-10`.
+- A raw measurement passed through a CSS variable, such as `style={{ "--w": "37px" }}` with `w-(--w)`.
+- A hex string in a constant passed to a prop such as `fill`, a class joined from parts on a plain element, or a misspelled class in a constant outside JSX.
+- CSS written into the page as a string, such as a `<style>` in `dangerouslySetInnerHTML`.
+- Whether the right token was chosen.
+
 ## The frame
 
 The files a pattern depends on are listed in the frame, the marked block in `.github/CODEOWNERS`. A pull request that changes one fails the `Trellis` check until the file's owner signs that exact change:

@@ -1,5 +1,6 @@
 "use client";
 
+import { cva } from "class-variance-authority";
 import { cn } from "cn";
 import { Pin } from "lucide-react";
 import { useState } from "react";
@@ -11,6 +12,20 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import type { Note } from "@/db/tenant-db";
 import { noteColorClass, noteColors } from "@/lib/note-colors";
+import type { NoteColor } from "@/lib/note-colors";
+
+// Lint checks a component's classes only when it can read them in this file, so the dialog lists its colors.
+const surface = cva("", {
+  variants: {
+    color: {
+      default: "bg-note-default",
+      yellow: "bg-note-yellow",
+      green: "bg-note-green",
+      blue: "bg-note-blue",
+      pink: "bg-note-pink",
+    } satisfies Record<NoteColor, string>,
+  },
+});
 
 /** Creates a note, or edits `note`. `children` holds the DialogTrigger. */
 export function NoteDialog({ note, children }: { note?: Note; children: ReactNode }) {
@@ -29,7 +44,7 @@ export function NoteDialog({ note, children }: { note?: Note; children: ReactNod
   return (
     <Dialog open={open} onOpenChange={openChange}>
       {children}
-      <DialogContent className={noteColorClass[color]} aria-describedby={undefined}>
+      <DialogContent className={surface({ color })} aria-describedby={undefined}>
         <DialogHeader>
           <DialogTitle>{note ? "Edit note" : "New note"}</DialogTitle>
         </DialogHeader>

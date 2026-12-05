@@ -1,0 +1,38 @@
+[
+  {
+    "class": "ring-[3px]",
+    "why": "The focus ring width of the official shadcn Button, Input and Textarea, kept as generated."
+  },
+  {
+    "class": "transition-[color,box-shadow]",
+    "why": "Names the properties the official shadcn Input and Textarea animate on focus; it holds no color or measurement."
+  },
+  {
+    "class": "grid-rows-[auto_auto]",
+    "why": "The official shadcn CardHeader's rows, sized by their content; it holds no measurement."
+  },
+  {
+    "class": "grid-cols-[1fr_auto]",
+    "why": "The official shadcn CardHeader's columns when it holds a CardAction, sized by their content; it holds no measurement."
+  },
+  {
+    "class": "top-[50%]",
+    "why": "Centres the official shadcn Dialog in the viewport, with left-[50%] and the two translates, kept as generated."
+  },
+  {
+    "class": "left-[50%]",
+    "why": "Centres the official shadcn Dialog in the viewport, kept as generated."
+  },
+  {
+    "class": "translate-x-[-50%]",
+    "why": "Centres the official shadcn Dialog on its own width, kept as generated."
+  },
+  {
+    "class": "translate-y-[-50%]",
+    "why": "Centres the official shadcn Dialog on its own height, kept as generated."
+  },
+  {
+    "class": "max-w-[calc(100%-2rem)]",
+    "why": "Keeps the official shadcn Dialog 1rem from each edge of a narrow screen, kept as generated."
+  }
+]

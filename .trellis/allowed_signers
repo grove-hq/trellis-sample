@@ -2,3 +2,4 @@
 #   <github login, lower case> namespaces="trellis-ratify" <key type> <public key>
 # A login counts only for the frame files CODEOWNERS gives it.
 robertyates namespaces="trellis-ratify" sk-ecdsa-sha2-nistp256@openssh.com AAAAInNrLWVjZHNhLXNoYTItbmlzdHAyNTZAb3BlbnNzaC5jb20AAAAIbmlzdHAyNTYAAABBBFGKn8pwGM7UYgK9+hZLPACX97b8aAq5XG83XgG0Q6UmFMeyLGL3VI+pQ37LJ7XjeZIGMfMDO2clMAzLu0hy+ZYAAAAEc3NoOg==
+kathryn-stack namespaces="trellis-ratify" sk-ecdsa-sha2-nistp256@openssh.com AAAAInNrLWVjZHNhLXNoYTItbmlzdHAyNTZAb3BlbnNzaC5jb20AAAAIbmlzdHAyNTYAAABBBNX0oFrsA1DPvVBlNMMB0cxg4yF9qj/18GXvir3ofFvo0QFqYzeg3JXpPaUUZsqeGNMEackUSWIPY2wM+WKNMz8AAAAEc3NoOg==
