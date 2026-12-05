@@ -9,8 +9,10 @@ import { tailwind4 } from "tailwind-csstree";
 
 // UI tokens: the named exceptions to "tokens only". Each needs a reason and must still be used.
 const exceptions = JSON.parse(readFileSync(`${import.meta.dirname}/src/styles/token-exceptions.json`, "utf8"));
+// Vitest's test files, and the only files the token rules skip.
+const testFiles = "**/*.{test,spec}.{js,mjs,cjs,jsx,ts,mts,cts,tsx}";
 const source = globSync("src/**/*.{js,jsx,ts,tsx}", { cwd: import.meta.dirname })
-  .filter((file) => !file.includes(".test."))
+  .filter((file) => !/\.(test|spec)\.[cm]?[jt]sx?$/.test(file))
   .map((file) => readFileSync(`${import.meta.dirname}/${file}`, "utf8"))
   .join("\n");
 for (const entry of exceptions) {
@@ -19,6 +21,12 @@ for (const entry of exceptions) {
 }
 const allow = exceptions.map((entry) => entry.class);
 
+const tokenPath = "Use a token class; a new token goes in src/styles/tokens.css, which its owner signs.";
+// Raw colors in any string or template, such as a hex passed to an SVG fill or an icon's color prop.
+const colorPatterns = ["/(^|[^&\\w])#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})\\b/i", "/\\b(rgba?|hsla?|hwb|oklch|oklab|lab|lch|color|color-mix)\\(/i"];
+const colorSelectors = colorPatterns.flatMap((pattern) => [`Literal[value=${pattern}]`, `TemplateElement[value.raw=${pattern}]`]);
+const importSources = ["ImportDeclaration", "ImportExpression", "ExportAllDeclaration", "ExportNamedDeclaration"].map((type) => `${type} > Literal.source`);
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -26,8 +34,6 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
-    "out/**",
-    "build/**",
     "next-env.d.ts",
     // The Trellis framework, copied from grove-hq/trellis. It has its own tests.
     "scripts/trellis/**",
@@ -46,11 +52,11 @@ const eslintConfig = defineConfig([
     { files: ["**/*.{js,mjs,cjs,jsx,ts,tsx,mts,cts}"], root: import.meta.dirname },
   ),
 
-  // UI tokens: every color and every measurement comes from src/styles/tokens.css.
+  // UI tokens: every color comes from src/styles/tokens.css, and measurements stay on Tailwind's scale.
   {
     files: ["**/*.{js,mjs,cjs,jsx,ts,tsx,mts,cts}"],
     // Tests hold class names as data, such as a stored color the app must refuse.
-    ignores: ["**/*.test.*"],
+    ignores: [testFiles],
     plugins: { shadcn },
     settings: {
       shadcn: {
@@ -63,11 +69,33 @@ const eslintConfig = defineConfig([
       "shadcn/no-unknown-classes": ["error", { allow }],
       "shadcn/no-inline-styles": "error",
       "shadcn/require-static-classes": "error",
+      "no-restricted-syntax": [
+        "error",
+        ...colorSelectors.map((selector) => ({ selector, message: `A raw color. ${tokenPath}` })),
+        {
+          selector: ":matches(JSXAttribute[name.name='dangerouslySetInnerHTML'], Property[key.name='dangerouslySetInnerHTML'])",
+          message: `Markup written as a string escapes the token rules; render it as JSX. ${tokenPath}`,
+        },
+        {
+          selector: "JSXOpeningElement[name.name='link'] JSXAttribute[name.name='rel'] :matches(Literal[value=/stylesheet/i], TemplateElement[value.raw=/stylesheet/i])",
+          message: `src/styles/tokens.css is the only stylesheet. ${tokenPath}`,
+        },
+        ...importSources.flatMap((source) => [
+          { selector: `${source}[value=/\\.(css|scss|sass|less|pcss|styl)$/i]:not([value='@/styles/tokens.css'])`, message: `src/styles/tokens.css is the only stylesheet. ${tokenPath}` },
+          { selector: `${source}[value=/^tailwindcss(\\/|$)/]`, message: `Tailwind's default palette is switched off. ${tokenPath}` },
+          { selector: `${source}[value=/\\.(test|spec)(\\.|$)/]`, message: "Test files skip the token rules, so app code may not import one." },
+        ]),
+        {
+          selector: "ImportDeclaration[specifiers.length=0]:not([source.value='@/styles/tokens.css'])",
+          message: `A bare import can load a package's stylesheet, and src/styles/tokens.css is the only one. ${tokenPath}`,
+        },
+      ],
     },
   },
   // UI tokens: src/styles/tokens.css is the only stylesheet.
   {
-    files: ["**/*.{css,scss,sass,less,pcss}"],
+    // In any case, since a browser loads brand.CSS as readily as brand.css.
+    files: ["css", "scss", "sass", "less", "pcss"].map((ext) => `**/*.${ext.replace(/[a-z]/g, (c) => `[${c}${c.toUpperCase()}]`)}`),
     ignores: ["src/styles/tokens.css"],
     plugins: { css },
     language: "css/css",

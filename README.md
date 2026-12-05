@@ -43,21 +43,24 @@ The database is SQLite in memory. It is created and seeded with demo data from `
 
 ### UI tokens
 
-Every color and every measurement in the UI comes from the design system.
+Every color in the UI comes from the token file. Measurements stay on Tailwind's scale, and an arbitrary value is rejected.
 
 - `src/styles/tokens.css` is the token set: Tailwind's spacing and type scales, with its default palette switched off and the app's own colors and radii in its place. It is the only stylesheet.
 - `src/styles/token-exceptions.json` lists the few classes that hold a value no token gives, each with the reason it is allowed. Today all of them come from the official shadcn components, kept as generated.
-- `eslint.config.mjs` runs [`@shadcn/lint`](https://github.com/shadcn-ui/lint) over the code. It fails on a raw color or an arbitrary value in a class or a string, an inline style that sets a property, a class Tailwind cannot generate, and a component class it cannot read. It also fails on any other stylesheet, on an exception with no reason, and on an exception no code uses.
+- `eslint.config.mjs` runs [`@shadcn/lint`](https://github.com/shadcn-ui/lint) over the code. It fails on a raw color or an arbitrary value in a class or a string, an inline style that sets a property, a class Tailwind cannot generate, and a component class it cannot read. It also fails on any other stylesheet, whether a file, an import or a `<link>`, on markup set as a string, on importing Tailwind's palette, on an exception with no reason, and on an exception no code uses. The frame covers an ESLint config at any depth, so a second config cannot replace this one.
+- `postcss.config.mjs` runs Tailwind, and a plugin added there could write CSS of its own.
 - `components.json` tells the linter where the token set is.
 
-All four files are in [the frame](#the-frame). Design owns the token set and its exceptions, and engineering owns the rule; either signature clears a change to the first two.
+All five files are in [the frame](#the-frame). Design owns the token set and its exceptions, and engineering owns the rule; either signature clears a change to the first two.
 
 It does not cover:
 
-- A value on Tailwind's scale that the design does not use, such as `p-13` or `z-10`.
+- A value on Tailwind's scale that is not a token, such as `p-13`, `shadow-2xl` or an opacity like `bg-primary/37`.
 - A raw measurement passed through a CSS variable, such as `style={{ "--w": "37px" }}` with `w-(--w)`.
-- A hex string in a constant passed to a prop such as `fill`, a class joined from parts on a plain element, or a misspelled class in a constant outside JSX.
-- CSS written into the page as a string, such as a `<style>` in `dangerouslySetInnerHTML`.
+- A class on a plain element that is joined from parts or read from data such as JSON, or a misspelled class in a constant outside JSX.
+- Styling set at runtime from JavaScript: `element.style`, `setProperty`, `adoptedStyleSheets`, or an element made with `createElement`.
+- Image and SVG files, such as a logo in `public/`.
+- A patched dependency, or a change to `package.json`, which are not in the frame.
 - Whether the right token was chosen.
 
 ## The frame

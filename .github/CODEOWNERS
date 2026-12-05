@@ -15,11 +15,13 @@
 # A rewrite or a module alias in these would take a request, or the gate's own code, round the gate.
 /next.config.ts                     @robertyates
 /tsconfig.json                      @robertyates
-# Tenant isolation: the one file that opens the database. The lint config holds its fence, the UI token rules and the baseline.
+# Tenant isolation: the one file that opens the database. Any ESLint config, at any depth, holds its fence, the UI token rules and the baseline.
 /src/db/tenant-db.ts                @robertyates
-/eslint.config.mjs                  @robertyates
+eslint.config.*                     @robertyates
 # UI tokens: the token set and its named exceptions, owned by design, and the file that tells lint where the tokens are.
 /src/styles/tokens.css              @kathryn-stack @robertyates
 /src/styles/token-exceptions.json   @kathryn-stack @robertyates
 /components.json                    @robertyates
+# A PostCSS plugin can add CSS to the build without touching a stylesheet.
+/postcss.config.mjs                 @robertyates
 # trellis:frame-end
