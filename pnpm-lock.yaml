@@ -43,8 +43,8 @@ importers:
         specifier: 2.0.1
         version: 2.0.1
       '@grovehq/trellis':
-        specifier: 0.3.3
-        version: 0.3.3(eslint@10.15.0(jiti@2.7.0))
+        specifier: 0.3.5
+        version: 0.3.5(eslint@10.15.0(jiti@2.7.0))
       '@shadcn/lint':
         specifier: 0.2.5
         version: 0.2.5(@typescript-eslint/parser@8.72.2(eslint@10.15.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.15.0(jiti@2.7.0))
@@ -386,8 +386,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@grovehq/trellis@0.3.3':
-    resolution: {integrity: sha512-WSGqjBTi6xTjr7Sewg72gFZQoVR8fYsFV0JX9kETUMs503G7F1uVkDcxDiaKyjdxkcw7d2carhBqzADBLYkIug==}
+  '@grovehq/trellis@0.3.5':
+    resolution: {integrity: sha512-i3pCINAenZg+TyU5ntdW6/ZmC58e/71up+1zynH10A7eOm2/tioqjguuZdo9q+9g+iuEq14tlVdV3wFlObxy4A==}
     engines: {node: '>=22'}
     peerDependencies:
       eslint: ^9.0.0 || ^10.0.0
@@ -3690,7 +3690,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@grovehq/trellis@0.3.3(eslint@10.15.0(jiti@2.7.0))':
+  '@grovehq/trellis@0.3.5(eslint@10.15.0(jiti@2.7.0))':
     optionalDependencies:
       eslint: 10.15.0(jiti@2.7.0)
 
