@@ -1,6 +1,6 @@
 # Trellis sample
 
-A small Next.js app that shows the [Trellis](https://github.com/grove-hq/trellis) patterns in a real repo.
+A small Next.js app that shows the [Trellis](https://github.com/grove-hq/trellis) patterns in a real repo. It is a shared notes app: everyone in an organisation sees and edits that organisation's notes, and no one else sees them.
 
 ## Run it
 
@@ -34,12 +34,12 @@ Sign-in is a route handler and not a server action. A server action is a POST to
 
 Every query carries the caller's organisation, because there is only one way to reach the database.
 
-- `src/db/tenant-db.ts` opens the database and keeps the connection to itself. Other code gets `dbFor(user)`, whose queries are all scoped to that user's organisation.
+- `src/db/tenant-db.ts` opens the database and keeps the connection to itself. It holds three tables, `organisations`, `users` and `notes`, and every tenant table carries an `org_id`. Other code gets `dbFor(user)`, whose queries are all scoped to that user's organisation. Two lookups are unscoped on purpose: `userById`, which turns the session's user id into a user before any organisation is known, and `demoUsers`, the stand-in login's list of users.
 - `eslint.config.mjs` declares an [import fence](https://github.com/grove-hq/trellis/blob/main/docs/utilities/import-fences.md): only that file may import the database driver, so no other file can open a connection of its own.
 
 Both files are in [the frame](#the-frame).
 
-The database is SQLite in memory, so it resets when the server stops.
+The database is SQLite in memory. It is created and seeded with demo data from `src/db/seed.ts` when the server starts, and resets when it stops.
 
 ## The frame
 

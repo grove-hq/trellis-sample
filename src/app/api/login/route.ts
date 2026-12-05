@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { userById } from "@/lib/users";
+import { userById } from "@/db/tenant-db";
 import { sealSession, SESSION_COOKIE } from "@/proxy";
 
 // The stand-in login: no password, it signs in whichever demo user was picked.
