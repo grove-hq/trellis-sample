@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* The design system: every color the UI may use. Light values here, dark below. */
+:root {
+  --background: oklch(0.985 0.002 250);
+  --foreground: oklch(0.21 0.01 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.01 260);
+  --primary: oklch(0.79 0.16 75);
+  --primary-foreground: oklch(0.22 0.03 60);
+  --muted: oklch(0.955 0.004 260);
+  --muted-foreground: oklch(0.5 0.012 260);
+  --border: oklch(0.9 0.005 260);
+  --input: oklch(0.87 0.006 260);
+  --ring: oklch(0.72 0.16 70);
+  --destructive: oklch(0.55 0.2 27);
+  --overlay: oklch(0.2 0.01 260 / 0.45);
+
+  --note-default: oklch(1 0 0);
+  --note-yellow: oklch(0.96 0.07 95);
+  --note-green: oklch(0.95 0.05 150);
+  --note-blue: oklch(0.94 0.04 235);
+  --note-pink: oklch(0.94 0.045 350);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.17 0.005 260);
+    --foreground: oklch(0.95 0.003 260);
+    --card: oklch(0.21 0.006 260);
+    --card-foreground: oklch(0.95 0.003 260);
+    --primary: oklch(0.82 0.15 80);
+    --primary-foreground: oklch(0.2 0.02 60);
+    --muted: oklch(0.26 0.006 260);
+    --muted-foreground: oklch(0.72 0.01 260);
+    --border: oklch(0.31 0.008 260);
+    --input: oklch(0.36 0.008 260);
+    --ring: oklch(0.82 0.15 80);
+    --destructive: oklch(0.7 0.17 25);
+    --overlay: oklch(0 0 0 / 0.6);
+
+    --note-default: oklch(0.21 0.006 260);
+    --note-yellow: oklch(0.34 0.06 85);
+    --note-green: oklch(0.32 0.05 155);
+    --note-blue: oklch(0.32 0.05 245);
+    --note-pink: oklch(0.32 0.06 350);
+  }
+}
+
+/* Only these colors exist as utilities: Tailwind's default palette is switched off. */
+@theme inline {
+  --color-*: initial;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-overlay: var(--overlay);
+
+  --color-note-default: var(--note-default);
+  --color-note-yellow: var(--note-yellow);
+  --color-note-green: var(--note-green);
+  --color-note-blue: var(--note-blue);
+  --color-note-pink: var(--note-pink);
+}

@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
-import { userById } from "@/lib/users";
-import type { User } from "@/lib/users";
+import { userById } from "@/db/tenant-db";
+import type { User } from "@/db/tenant-db";
 import { sessionUserId, SESSION_COOKIE } from "@/proxy";
 
 /** The signed-in user. The proxy already refused a request without one, so a miss here is a bug. */
