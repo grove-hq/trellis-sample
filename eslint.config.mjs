@@ -30,11 +30,10 @@ const importSources = ["ImportDeclaration", "ImportExpression", "ExportAllDeclar
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Override default ignores of eslint-config-next.
   globalIgnores([
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    "next-env.d.ts",
+    // eslint-config-next also ignores out/ and build/, but this app writes neither, so code there is linted.
+    "!out/**",
+    "!build/**",
     // The Trellis framework, copied from grove-hq/trellis. It has its own tests.
     "scripts/trellis/**",
     ".claude/hooks/**",
