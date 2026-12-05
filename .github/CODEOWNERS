@@ -23,5 +23,6 @@ eslint.config.*                     @robertyates
 /src/styles/token-exceptions.json   @kathryn-stack @robertyates
 /components.json                    @robertyates
 # A PostCSS plugin can add CSS to the build without touching a stylesheet.
-/postcss.config.mjs                 @robertyates
+postcss.config.*                    @robertyates
+.postcssrc*                         @robertyates
 # trellis:frame-end
