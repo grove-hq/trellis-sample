@@ -88,4 +88,4 @@ No approving review is required, because this sample has one maintainer. The fra
 
 ## The baseline
 
-A check like the import fence only reads ordinary code. The end of `eslint.config.mjs` holds a short baseline of standard lint rules that close the general ways around such checks, each with a comment saying what removing it reopens.
+A check like the import fence only reads ordinary code. The end of `eslint.config.mjs` holds a short baseline of standard lint rules that close the general ways around such checks, each with a comment saying what removing it reopens. It also switches off inline `/* eslint */` comments, which can turn any rule off.

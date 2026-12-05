@@ -10,6 +10,7 @@ import { tailwind4 } from "tailwind-csstree";
 // UI tokens: the named exceptions to "tokens only". Each needs a reason and must still be used.
 const exceptions = JSON.parse(readFileSync(`${import.meta.dirname}/src/styles/token-exceptions.json`, "utf8"));
 const source = globSync("src/**/*.{js,jsx,ts,tsx}", { cwd: import.meta.dirname })
+  .filter((file) => !file.includes(".test."))
   .map((file) => readFileSync(`${import.meta.dirname}/${file}`, "utf8"))
   .join("\n");
 for (const entry of exceptions) {

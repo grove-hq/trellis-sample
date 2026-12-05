@@ -15,7 +15,7 @@
 # A rewrite or a module alias in these would take a request, or the gate's own code, round the gate.
 /next.config.ts                     @robertyates
 /tsconfig.json                      @robertyates
-# Tenant isolation: the one file that opens the database, and the lint config that fences it.
+# Tenant isolation: the one file that opens the database. The lint config holds its fence, the UI token rules and the baseline.
 /src/db/tenant-db.ts                @robertyates
 /eslint.config.mjs                  @robertyates
 # UI tokens: the token set and its named exceptions, owned by design, and the file that tells lint where the tokens are.
