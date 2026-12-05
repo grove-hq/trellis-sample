@@ -1,11 +1,11 @@
+import { cn } from "cn";
+import { Pin } from "lucide-react";
 import { togglePin } from "@/app/actions";
 import { NoteDialog } from "@/app/note-dialog";
-import { PinIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { DialogTrigger } from "@/components/ui/dialog";
 import type { Note } from "@/db/tenant-db";
 import { noteColorClass } from "@/lib/note-colors";
-import { cn } from "@/lib/utils";
 
 // Rendered on the server only, so the label cannot differ between server and client.
 function edited(time: number): string {
@@ -20,7 +20,7 @@ export function NoteCard({ note }: { note: Note }) {
   return (
     <article
       className={cn(
-        "group relative mb-4 break-inside-avoid rounded-lg border border-border transition-shadow hover:shadow-md",
+        "group relative mb-4 break-inside-avoid rounded-lg border transition-shadow hover:shadow-md",
         noteColorClass[note.color],
       )}
     >
@@ -38,14 +38,14 @@ export function NoteCard({ note }: { note: Note }) {
         <input type="hidden" name="pinned" value={String(!note.pinned)} />
         <Button
           variant="ghost"
-          size="icon"
+          size="icon-sm"
           aria-label={note.pinned ? "Unpin note" : "Pin note"}
           className={cn(
             "rounded-full",
             !note.pinned && "sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100",
           )}
         >
-          <PinIcon filled={note.pinned} className="size-4" />
+          <Pin className={note.pinned ? "fill-current" : undefined} />
         </Button>
       </form>
     </article>

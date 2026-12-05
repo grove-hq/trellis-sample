@@ -6,10 +6,17 @@ export const metadata: Metadata = {
   description: "A sample app showing Trellis patterns in a real repo.",
 };
 
+// Runs before first paint so a dark choice never flashes light. ThemeToggle writes `theme`.
+const themeScript = `document.documentElement.classList.toggle("dark", localStorage.theme === "dark" || (!localStorage.theme && matchMedia("(prefers-color-scheme: dark)").matches))`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="scheme-light-dark">
-      <body className="min-h-dvh bg-background text-foreground antialiased">{children}</body>
+    // The script above changes the class before React hydrates.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-dvh antialiased">{children}</body>
     </html>
   );
 }

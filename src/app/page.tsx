@@ -1,7 +1,8 @@
+import { Plus, StickyNote } from "lucide-react";
 import { signOut } from "@/app/actions";
 import { NoteCard } from "@/app/note-card";
 import { NoteDialog } from "@/app/note-dialog";
-import { NoteIcon, PlusIcon } from "@/components/icons";
+import { ThemeToggle } from "@/app/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { DialogTrigger } from "@/components/ui/dialog";
 import { dbFor } from "@/db/tenant-db";
@@ -30,14 +31,15 @@ export default async function Home() {
 
   return (
     <>
-      <header className="sticky top-0 z-10 border-b border-border bg-background/80 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b bg-background/80 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4">
-          <NoteIcon className="size-6 text-primary" />
+          <StickyNote className="size-6 text-primary" />
           <span className="text-lg font-semibold">Notes</span>
           <div className="ml-auto flex items-center gap-3">
             <span className="hidden text-sm text-muted-foreground sm:inline">
               Signed in as {user.name} · {user.org}
             </span>
+            <ThemeToggle />
             <form action={signOut}>
               <Button variant="ghost" size="sm">
                 Sign out
@@ -50,8 +52,8 @@ export default async function Home() {
       <main className="mx-auto max-w-6xl px-4 py-8">
         <div className="mx-auto max-w-xl">
           <NoteDialog>
-            <DialogTrigger className="flex w-full cursor-pointer items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-left text-muted-foreground shadow-sm transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
-              <PlusIcon className="size-5" />
+            <DialogTrigger className="flex w-full cursor-pointer items-center gap-3 rounded-lg border bg-card px-4 py-3 text-left text-muted-foreground shadow-sm transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+              <Plus className="size-5" />
               New note
             </DialogTrigger>
           </NoteDialog>
@@ -60,7 +62,7 @@ export default async function Home() {
 
         {notes.length === 0 ? (
           <div className="mt-24 flex flex-col items-center gap-3 text-center text-muted-foreground">
-            <NoteIcon className="size-16" />
+            <StickyNote className="size-16" />
             <p>No notes yet. Notes you add appear here.</p>
           </div>
         ) : (
