@@ -56,7 +56,7 @@ All five files are in [the frame](#the-frame). Design owns the token set and its
 It does not cover:
 
 - A value on Tailwind's scale that is not a token, such as `p-13`, `shadow-2xl` or an opacity like `bg-primary/37`.
-- A raw measurement passed through a CSS variable, such as `style={{ "--w": "37px" }}` with `w-(--w)`.
+- A raw measurement passed through a CSS variable, such as `style={{ "--w": "37px" }}` with `w-(--w)`, or as a number to an icon or SVG prop, such as `size={37}`.
 - A class on a plain element that is joined from parts or read from data such as JSON, or a misspelled class in a constant outside JSX.
 - Styling set at runtime from JavaScript: `element.style`, `setProperty`, `adoptedStyleSheets`, or an element made with `createElement`.
 - Image and SVG files, such as a logo in `public/`.
