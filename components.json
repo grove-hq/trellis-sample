@@ -1,0 +1,4 @@
+{
+  "tailwind": { "css": "src/styles/tokens.css" },
+  "aliases": { "ui": "@/components/ui" }
+}

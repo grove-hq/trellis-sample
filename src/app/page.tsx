@@ -1,4 +1,5 @@
 import { addNote, deleteNote, signOut } from "@/app/actions";
+import { Button } from "@/components/ui/button";
 import { dbFor } from "@/db/tenant-db";
 import { currentUser } from "@/lib/current-user";
 
@@ -8,7 +9,7 @@ export default async function Home() {
   return (
     <main>
       <h1>Trellis sample</h1>
-      <p>
+      <p className="text-muted">
         Signed in as {user.name} ({user.org}).
       </p>
       <h2>{user.org} notes</h2>
@@ -16,20 +17,20 @@ export default async function Home() {
         {notes.map((note) => (
           <li key={note.id}>
             {note.text} ({note.author}){" "}
-            <form action={deleteNote} style={{ display: "inline" }}>
-              <button name="id" value={note.id}>
+            <form action={deleteNote} className="inline">
+              <Button name="id" value={note.id}>
                 Delete
-              </button>
+              </Button>
             </form>
           </li>
         ))}
       </ul>
       <form action={addNote}>
-        <input name="text" placeholder="New note" required />
-        <button>Add</button>
+        <input name="text" placeholder="New note" required className="rounded-sm border border-border px-2" />
+        <Button>Add</Button>
       </form>
       <form action={signOut}>
-        <button>Sign out</button>
+        <Button>Sign out</Button>
       </form>
     </main>
   );

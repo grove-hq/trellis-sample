@@ -1,0 +1,10 @@
+/* Lint fixtures for the UI-tokens trial: raw CSS outside the token file. Not imported. */
+.o1 { color: #fff; }
+.o2 { color: red; }
+.o3 { background: oklch(0.5 0.2 30); }
+.o4 { padding: 13px; }
+.o5 { --my-color: #123; }
+@theme { --color-brand: oklch(0.5 0.2 30); } /* o6 */
+.o7 { z-index: 999; }
+.o9 { @apply bg-red-500 p-[13px]; }
+.o8 { color: var(--color-primary); padding: var(--spacing); } /* valid: tokens only */

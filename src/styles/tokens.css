@@ -1,0 +1,43 @@
+@import "tailwindcss";
+/* The lint-trial fixtures are off-token by design; keep their classes out of the shipped CSS. */
+@source not "../app/_lint-fixtures";
+
+/* The design system: every color and measurement the UI may use. */
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.21 0.01 260);
+  --primary: oklch(0.45 0.16 260);
+  --primary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.6 0.01 260);
+  --border: oklch(0.9 0.01 260);
+  --destructive: oklch(0.55 0.2 27);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.17 0.01 260);
+    --foreground: oklch(0.96 0 0);
+    --primary: oklch(0.72 0.13 260);
+    --primary-foreground: oklch(0.17 0.01 260);
+    --muted: oklch(0.65 0.01 260);
+    --border: oklch(0.3 0.01 260);
+    --destructive: oklch(0.65 0.2 27);
+  }
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+}
