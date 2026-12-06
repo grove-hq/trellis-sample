@@ -63,6 +63,11 @@ It does not cover:
 - A patched dependency, or a change to `package.json`, which are not in the frame.
 - Whether the right token was chosen.
 
+Current challenges, reported to the linter and not patched around here:
+
+- An arbitrary breakpoint in a variant, such as `max-[913px]:`, is not rejected ([shadcn-ui/lint#189](https://github.com/shadcn-ui/lint/issues/189)).
+- A named color on a component's prop, such as `<StickyNote color="tomato" />`, is not rejected ([shadcn-ui/lint#190](https://github.com/shadcn-ui/lint/issues/190)).
+
 ## The frame
 
 The files a pattern depends on are listed in the frame, the marked block in `.github/CODEOWNERS`. A pull request that changes one fails the `Trellis` check until the file's owner signs that exact change:
