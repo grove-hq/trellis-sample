@@ -41,6 +41,33 @@ Both files are in [the frame](#the-frame).
 
 The database is SQLite in memory. It is created and seeded with demo data from `src/db/seed.ts` when the server starts, and resets when it stops.
 
+### UI tokens
+
+Every color in the UI comes from the token file. Measurements stay on Tailwind's scale, and an arbitrary value is rejected.
+
+- `src/styles/tokens.css` is the token set: Tailwind's spacing and type scales, with its default palette switched off and the app's own colors and radii in its place. It is the only stylesheet.
+- `src/styles/token-exceptions.json` lists the few classes that hold a value no token gives, each with the reason it is allowed. Today all of them come from the official shadcn components, kept as generated.
+- `eslint.config.mjs` runs [`@shadcn/lint`](https://github.com/shadcn-ui/lint) over the code. It fails on a raw color or an arbitrary value in a class or a string, an inline style that sets a property, a class Tailwind cannot generate, and a component class it cannot read. It also fails on any other stylesheet, whether a file, an import or a `<link>`, on markup set as a string, on importing Tailwind's palette, on an exception with no reason, and on an exception no code uses. The frame covers an ESLint config at any depth, so a second config cannot replace this one.
+- `postcss.config.mjs` runs Tailwind, and a plugin added there could write CSS of its own.
+- `components.json` tells the linter where the token set is.
+
+All five files are in [the frame](#the-frame). Design owns the token set and its exceptions, and engineering owns the rule; either signature clears a change to the first two.
+
+It does not cover:
+
+- A value on Tailwind's scale that is not a token, such as `p-13`, `shadow-2xl` or an opacity like `bg-primary/37`.
+- A raw measurement passed through a CSS variable, such as `style={{ "--w": "37px" }}` with `w-(--w)`, or as a number to an icon or SVG prop, such as `size={37}`.
+- A class on a plain element that is joined from parts or read from data such as JSON, or a misspelled class in a constant outside JSX.
+- Styling set at runtime from JavaScript: `element.style`, `setProperty`, `adoptedStyleSheets`, or an element made with `createElement`.
+- Image and SVG files, such as a logo in `public/`.
+- A patched dependency, or a change to `package.json`, which are not in the frame.
+- Whether the right token was chosen.
+
+Current challenges, reported to the linter and not patched around here:
+
+- An arbitrary breakpoint in a variant, such as `max-[913px]:`, is not rejected ([shadcn-ui/lint#189](https://github.com/shadcn-ui/lint/issues/189)).
+- A named color on a component's prop, such as `<StickyNote color="tomato" />`, is not rejected ([shadcn-ui/lint#190](https://github.com/shadcn-ui/lint/issues/190)).
+
 ## The frame
 
 The files a pattern depends on are listed in the frame, the marked block in `.github/CODEOWNERS`. A pull request that changes one fails the `Trellis` check until the file's owner signs that exact change:
@@ -71,4 +98,4 @@ No approving review is required, because this sample has one maintainer. The fra
 
 ## The baseline
 
-A check like the import fence only reads ordinary code. The end of `eslint.config.mjs` holds a short baseline of standard lint rules that close the general ways around such checks, each with a comment saying what removing it reopens.
+A check like the import fence only reads ordinary code. The end of `eslint.config.mjs` holds a short baseline of standard lint rules that close the general ways around such checks, each with a comment saying what removing it reopens. It also switches off inline `/* eslint */` comments, which can turn any rule off.
