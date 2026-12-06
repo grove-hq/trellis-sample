@@ -13,7 +13,7 @@
 /src/proxy.public-routes.ts         @robertyates
 /scripts/check-proxy-coverage.ts    @robertyates
 # A rewrite or a module alias in these would take a request, or the gate's own code, round the gate.
-/next.config.ts                     @robertyates
+next.config.*                       @robertyates
 /tsconfig.json                      @robertyates
 # Tenant isolation: the one file that opens the database. Any ESLint config, at any depth, holds its fence, the UI token rules and the baseline.
 /src/db/tenant-db.ts                @robertyates
@@ -22,7 +22,13 @@ eslint.config.*                     @robertyates
 /src/styles/tokens.css              @kathryn-stack @robertyates
 /src/styles/token-exceptions.json   @kathryn-stack @robertyates
 /components.json                    @robertyates
-# A PostCSS plugin can add CSS to the build without touching a stylesheet.
+# Build and tool config: each can change what the build emits or what a check runs. Listed by every name the tool reads, so a sibling file cannot take over.
+babel.config.*                      @robertyates
+.babelrc*                           @robertyates
 postcss.config.*                    @robertyates
 .postcssrc*                         @robertyates
+vitest.config.*                     @robertyates
+.npmrc                              @robertyates
+pnpm-workspace.yaml                 @robertyates
+.pnpmfile.cjs                       @robertyates
 # trellis:frame-end
