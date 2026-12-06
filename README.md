@@ -50,6 +50,8 @@ node scripts/trellis/ratify.mjs <pr>                # lists the changes and prin
 node scripts/trellis/ratify.mjs <pr> --sign <code>  # asks for a fingerprint and posts the signature
 ```
 
+The frame also holds the build and tool config: Next, Babel, PostCSS, ESLint, Vitest and pnpm's settings. These files rarely change, and each can alter what the build emits or what a check runs. They are listed by pattern (`next.config.*`, not `next.config.ts`) because a tool reads several names: Next loads a `next.config.mjs` ahead of the `.ts`, so framing one name would leave the others open.
+
 Two files in `.trellis/` cover what a whole-file rule cannot:
 
 - `banned-text.json` bans `eslint-disable` on added lines, since a disable comment switches the import fence off.
