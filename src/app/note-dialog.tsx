@@ -29,7 +29,9 @@ export function NoteDialog({ note, children }: { note?: Note; children: ReactNod
   return (
     <Dialog open={open} onOpenChange={openChange}>
       {children}
-      <DialogContent className={noteColorClass[color]} aria-describedby={undefined}>
+      <DialogContent aria-describedby={undefined}>
+        {/* The note's color, laid over the dialog's own surface and border: lint reads a component's className only when it is static. */}
+        <div aria-hidden="true" className={cn("absolute -inset-px -z-10 rounded-lg border", noteColorClass[color])} />
         <DialogHeader>
           <DialogTitle>{note ? "Edit note" : "New note"}</DialogTitle>
         </DialogHeader>

@@ -14,7 +14,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // The script above changes the class before React hydrates.
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script>{themeScript}</script>
       </head>
       <body className="min-h-dvh antialiased">{children}</body>
     </html>
