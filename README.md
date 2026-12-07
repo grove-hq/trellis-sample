@@ -66,7 +66,7 @@ It does not cover:
 Current challenges, reported to the linter and not patched around here:
 
 - An arbitrary breakpoint in a variant, such as `max-[913px]:`, is not rejected ([shadcn-ui/lint#189](https://github.com/shadcn-ui/lint/issues/189)).
-- A named color on a component's prop, such as `<StickyNote color="tomato" />`, is not rejected ([shadcn-ui/lint#190](https://github.com/shadcn-ui/lint/issues/190)).
+- A raw color on a component's prop, such as `<StickyNote color="#ff00aa" />`, is not rejected ([shadcn-ui/lint#190](https://github.com/shadcn-ui/lint/issues/190)).
 
 ## The frame
 

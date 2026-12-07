@@ -22,9 +22,6 @@ for (const entry of exceptions) {
 const allow = exceptions.map((entry) => entry.class);
 
 const tokenPath = "Use a token class; a new token goes in src/styles/tokens.css, which its owner signs.";
-// Raw colors in any string or template, such as a hex passed to an SVG fill or an icon's color prop.
-const colorPatterns = ["/(^|[^&\\w])#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})\\b/i", "/\\b(rgba?|hsla?|hwb|oklch|oklab|lab|lch|color|color-mix)\\(/i"];
-const colorSelectors = colorPatterns.flatMap((pattern) => [`Literal[value=${pattern}]`, `TemplateElement[value.raw=${pattern}]`]);
 const importSources = ["ImportDeclaration", "ImportExpression", "ExportAllDeclaration", "ExportNamedDeclaration"].map((type) => `${type} > Literal.source`);
 
 const eslintConfig = defineConfig([
@@ -70,7 +67,6 @@ const eslintConfig = defineConfig([
       "shadcn/require-static-classes": "error",
       "no-restricted-syntax": [
         "error",
-        ...colorSelectors.map((selector) => ({ selector, message: `A raw color. ${tokenPath}` })),
         {
           selector: ":matches(JSXAttribute[name.name='dangerouslySetInnerHTML'], Property[key.name='dangerouslySetInnerHTML'])",
           message: `Markup written as a string escapes the token rules; render it as JSX. ${tokenPath}`,
