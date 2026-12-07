@@ -41,36 +41,52 @@ Both files are in [the frame](#the-frame).
 
 The database is SQLite in memory. It is created and seeded with demo data from `src/db/seed.ts` when the server starts, and resets when it stops.
 
-### UI tokens
+### Design system
 
-Every color in the app's own markup and styles comes from the token file. Measurements stay on Tailwind's scale, and an arbitrary value in a class is rejected. Lint catches the ways this goes wrong by accident; it cannot see a value that code assembles at runtime.
+One design system styles the app, and code that uses it stays within its tokens. Those are two guarantees, and different things hold them.
 
-- `src/styles/tokens.css` is the token set: Tailwind's spacing and type scales, with its default palette switched off and the app's own colors and radii in its place. It is the only stylesheet.
-- `src/styles/token-exceptions.json` lists the few classes that hold a value no token gives, each with the reason it is allowed. Today all of them come from the official shadcn components, kept as generated.
-- `eslint.config.mjs` runs [`@shadcn/lint`](https://github.com/shadcn-ui/lint) over the code. It fails on a raw color or an arbitrary value in a class or a string, an inline style that sets a property, a class Tailwind cannot generate, and a component class it cannot read. It also fails on any other stylesheet, whether a file, an import or a `<link>`, on markup set as a string, on importing Tailwind's palette, on an exception with no reason, and on an exception no code uses. The frame covers an ESLint config at any depth, so a second config cannot replace this one.
-- `postcss.config.mjs` runs Tailwind, and a plugin added there could write CSS of its own.
-- `components.json` tells the linter where the token set is.
+The design system is `src/styles/tokens.css`: Tailwind's spacing and type scales, with its default palette switched off and the app's own colors and radii in its place. Design owns it and signs every change to it.
 
-All five files are in [the frame](#the-frame). Design owns the token set and its exceptions, and engineering owns the rule; either signature clears a change to the first two.
+#### Only the design system styles the app
+
+Nothing sets a color or a size on the page except through the token file.
+
+- `src/styles/tokens.css` is the only stylesheet. `eslint.config.mjs` fails on any other, whether a file, an import or a `<link>`. It also fails on a `<style>` element, an inline style that sets a property, markup written as a string, and an import of Tailwind's default palette.
+- `postcss.config.mjs` and the rest of the build config are in the frame, since a plugin added there could write CSS of its own.
+- `src/app/not-found.tsx` replaces Next's built-in 404 page, which carries its own colors.
+
+Apart from the inline style rule, these rules are this repository's own. They are about what goes into the build, not about Tailwind, so they are few and rarely change.
+
+It does not cover:
+
+- CSS that a library generates from JavaScript, such as `next/font` or a CSS-in-JS package.
+- HTML that React does not render: a route handler that returns a page, or an `.html` file in `public/`.
+- Styling set at runtime from JavaScript: `element.style`, `setProperty`, `adoptedStyleSheets`, or an element made with `createElement`.
+- A tag or attribute name held in a variable, which hides a `<style>` element or a stylesheet link from lint.
+- A `<meter>`, which a browser colors itself.
+- Image and SVG files, such as a logo in `public/`.
+- A patched dependency, or a change to `package.json`, which are not in the frame.
+
+#### The design system is followed
+
+Every color in a class comes from a token. Measurements stay on Tailwind's scale, and an arbitrary value is rejected.
+
+- `eslint.config.mjs` runs [`@shadcn/lint`](https://github.com/shadcn-ui/lint) over the code. It fails on a raw color or an arbitrary value in a class, a class Tailwind cannot generate, and a component class it cannot read. `components.json` tells it where the token set is.
+- `src/styles/token-exceptions.json` lists the few classes that hold a value no token gives, each with the reason it is allowed. Lint fails on an exception with no reason and on one no code uses. Today all of them come from the official shadcn components, kept as generated.
+
+These rules are the linter's. A gap in them is reported to the linter and not patched around here:
+
+- An arbitrary breakpoint in a variant, such as `max-[913px]:`, is not rejected ([shadcn-ui/lint#189](https://github.com/shadcn-ui/lint/issues/189), with a fix proposed in [#191](https://github.com/shadcn-ui/lint/pull/191)).
+- A raw color on a component's prop, such as `<StickyNote color="#ff00aa" />`, is not rejected ([shadcn-ui/lint#190](https://github.com/shadcn-ui/lint/issues/190)).
 
 It does not cover:
 
 - A value on Tailwind's scale that is not a token, such as `p-13`, `shadow-2xl` or an opacity like `bg-primary/37`.
 - A raw measurement passed through a CSS variable, such as `style={{ "--w": "37px" }}` with `w-(--w)`, or as a number to an icon or SVG prop, such as `size={37}`.
-- A class on a plain element that is joined from parts or read from data such as JSON, or a misspelled class in a constant outside JSX.
-- Styling set at runtime from JavaScript: `element.style`, `setProperty`, `adoptedStyleSheets`, or an element made with `createElement`.
-- A value built by computing a string, such as a tag name held in a variable or a color joined from parts.
-- HTML that React does not render: a route handler that returns a page, or an `.html` file in `public/`.
-- CSS that a library generates from JavaScript, such as `next/font` or a CSS-in-JS package.
-- A `<meter>`, which a browser colors itself.
-- Image and SVG files, such as a logo in `public/`.
-- A patched dependency, or a change to `package.json`, which are not in the frame.
+- A class or a color that is joined from parts or read from data such as JSON, or a misspelled class in a constant outside JSX.
 - Whether the right token was chosen.
 
-Current challenges, reported to the linter and not patched around here:
-
-- An arbitrary breakpoint in a variant, such as `max-[913px]:`, is not rejected ([shadcn-ui/lint#189](https://github.com/shadcn-ui/lint/issues/189)).
-- A raw color on a component's prop, such as `<StickyNote color="#ff00aa" />`, is not rejected ([shadcn-ui/lint#190](https://github.com/shadcn-ui/lint/issues/190)).
+The token set, its exceptions, `components.json`, the ESLint config and the build config are in [the frame](#the-frame). Design owns the token set and its exceptions, and engineering owns the rules; either signature clears a change to the first two.
 
 ## The frame
 
