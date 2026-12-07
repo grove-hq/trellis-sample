@@ -104,4 +104,11 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Elements a browser colors itself: form controls take the primary, highlighted text the accent. */
+  :root {
+    accent-color: var(--primary);
+  }
+  mark {
+    @apply bg-accent text-accent-foreground;
+  }
 }

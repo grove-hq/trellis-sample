@@ -43,7 +43,7 @@ The database is SQLite in memory. It is created and seeded with demo data from `
 
 ### UI tokens
 
-Every color in the UI comes from the token file. Measurements stay on Tailwind's scale, and an arbitrary value is rejected.
+Every color in the app's own markup and styles comes from the token file. Measurements stay on Tailwind's scale, and an arbitrary value in a class is rejected. Lint catches the ways this goes wrong by accident; it cannot see a value that code assembles at runtime.
 
 - `src/styles/tokens.css` is the token set: Tailwind's spacing and type scales, with its default palette switched off and the app's own colors and radii in its place. It is the only stylesheet.
 - `src/styles/token-exceptions.json` lists the few classes that hold a value no token gives, each with the reason it is allowed. Today all of them come from the official shadcn components, kept as generated.
@@ -59,6 +59,10 @@ It does not cover:
 - A raw measurement passed through a CSS variable, such as `style={{ "--w": "37px" }}` with `w-(--w)`, or as a number to an icon or SVG prop, such as `size={37}`.
 - A class on a plain element that is joined from parts or read from data such as JSON, or a misspelled class in a constant outside JSX.
 - Styling set at runtime from JavaScript: `element.style`, `setProperty`, `adoptedStyleSheets`, or an element made with `createElement`.
+- A value built by computing a string, such as a tag name held in a variable or a color joined from parts.
+- HTML that React does not render: a route handler that returns a page, or an `.html` file in `public/`.
+- CSS that a library generates from JavaScript, such as `next/font` or a CSS-in-JS package.
+- A `<meter>`, which a browser colors itself.
 - Image and SVG files, such as a logo in `public/`.
 - A patched dependency, or a change to `package.json`, which are not in the frame.
 - Whether the right token was chosen.
