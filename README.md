@@ -45,7 +45,7 @@ The database is SQLite in memory. It is created and seeded with demo data from `
 
 One design system styles the app, and code that uses it stays within its tokens. Those are two guarantees, and different things hold them.
 
-The design system is `src/styles/tokens.css`: Tailwind's spacing and type scales, with its default palette switched off and the app's own colors and radii in its place. Design owns it and signs every change to it.
+The design system is `src/styles/tokens.css`: Tailwind's spacing and type scales, with its default palette switched off and the app's own colors and radii in its place. The components in `src/components/ui` are built from those tokens and fix how they are put together: a button's height, padding and states. Design owns the token file and the components, and signs every change to either.
 
 #### Only the design system styles the app
 
@@ -73,6 +73,7 @@ Every color in a class comes from a token. Measurements stay on Tailwind's scale
 
 - `eslint.config.mjs` runs [`@shadcn/lint`](https://github.com/shadcn-ui/lint) over the code. It fails on a raw color or an arbitrary value in a class, a class Tailwind cannot generate, and a component class it cannot read. `components.json` tells it where the token set is.
 - `src/styles/token-exceptions.json` lists the few classes that hold a value no token gives, each with the reason it is allowed. Lint fails on an exception with no reason and on one no code uses. Today all of them come from the official shadcn components, kept as generated.
+- A button, input, textarea, select or dialog comes from `src/components/ui`. `eslint.config.mjs` fails on the raw element anywhere else, apart from a hidden input, which has no look.
 
 These rules are the linter's. A gap in them is reported to the linter and not patched around here:
 
@@ -85,8 +86,9 @@ It does not cover:
 - A raw measurement passed through a CSS variable, such as `style={{ "--w": "37px" }}` with `w-(--w)`, or as a number to an icon or SVG prop, such as `size={37}`.
 - A class or a color that is joined from parts or read from data such as JSON, or a misspelled class in a constant outside JSX.
 - Whether the right token was chosen.
+- A hand-built version of a component that has no element of its own, such as a card made from a `div`.
 
-The token set, its exceptions, `components.json`, the ESLint config and the build config are in [the frame](#the-frame). Design owns the token set and its exceptions, and engineering owns the rules; either signature clears a change to the first two.
+The token set, its exceptions, the components, `components.json`, the ESLint config and the build config are in [the frame](#the-frame). Design owns the token set, its exceptions and the components, and engineering owns the rules; either signature clears a change to the first three.
 
 ## The frame
 
