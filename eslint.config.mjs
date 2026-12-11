@@ -21,7 +21,7 @@ for (const entry of exceptions) {
 }
 const allow = exceptions.map((entry) => entry.class);
 
-const tokenPath = "Use a token class; a new token goes in src/styles/tokens.css, which its owner signs.";
+const tokenPath = "Use a token class; a new token goes in src/app/globals.css, which its owner signs.";
 // Components: an element with a look of its own comes from src/components/ui, which design signs.
 const componentSyntax = [
   {
@@ -43,16 +43,16 @@ const tokenSyntax = [
   },
   {
     selector: "JSXOpeningElement[name.name='link'] JSXAttribute[name.name='rel'] :matches(Literal[value=/stylesheet/i], TemplateElement[value.raw=/stylesheet/i])",
-    message: `src/styles/tokens.css is the only stylesheet. ${tokenPath}`,
+    message: `src/app/globals.css is the only stylesheet. ${tokenPath}`,
   },
   ...importSources.flatMap((source) => [
-    { selector: `${source}[value=/\\.(css|scss|sass|less|pcss|styl)$/i]:not([value='@/styles/tokens.css'])`, message: `src/styles/tokens.css is the only stylesheet. ${tokenPath}` },
+    { selector: `${source}[value=/\\.(css|scss|sass|less|pcss|styl)$/i]:not([value='@/app/globals.css'])`, message: `src/app/globals.css is the only stylesheet. ${tokenPath}` },
     { selector: `${source}[value=/^tailwindcss(\\/|$)/]`, message: `Tailwind's default palette is switched off. ${tokenPath}` },
     { selector: `${source}[value=/\\.(test|spec)(\\.|$)/]`, message: "Test files skip the token rules, so app code may not import one." },
   ]),
   {
-    selector: "ImportDeclaration[specifiers.length=0]:not([source.value='@/styles/tokens.css'])",
-    message: `A bare import can load a package's stylesheet, and src/styles/tokens.css is the only one. ${tokenPath}`,
+    selector: "ImportDeclaration[specifiers.length=0]:not([source.value='@/app/globals.css'])",
+    message: `A bare import can load a package's stylesheet, and src/app/globals.css is the only one. ${tokenPath}`,
   },
 ];
 
@@ -80,7 +80,7 @@ const eslintConfig = defineConfig([
     { files: ["**/*.{js,mjs,cjs,jsx,ts,tsx,mts,cts}"], root: import.meta.dirname },
   ),
 
-  // UI tokens: every color comes from src/styles/tokens.css, and measurements stay on Tailwind's scale.
+  // UI tokens: every color comes from src/app/globals.css, and measurements stay on Tailwind's scale.
   {
     files: ["**/*.{js,mjs,cjs,jsx,ts,tsx,mts,cts}"],
     // Tests hold class names as data, such as a stored color the app must refuse.
@@ -88,7 +88,7 @@ const eslintConfig = defineConfig([
     plugins: { shadcn },
     settings: {
       shadcn: {
-        note: "To add a token, propose it in src/styles/tokens.css; for an exception, add an entry with a reason to src/styles/token-exceptions.json. Their owner signs either.",
+        note: "To add a token, propose it in src/app/globals.css; for an exception, add an entry with a reason to src/styles/token-exceptions.json. Their owner signs either.",
       },
     },
     rules: {
@@ -109,24 +109,24 @@ const eslintConfig = defineConfig([
     files: ["src/components/ui/**"],
     rules: { "no-restricted-syntax": ["error", ...tokenSyntax] },
   },
-  // UI tokens: src/styles/tokens.css is the only stylesheet.
+  // UI tokens: src/app/globals.css is the only stylesheet.
   {
     // In any case, since a browser loads brand.CSS as readily as brand.css.
     files: ["css", "scss", "sass", "less", "pcss"].map((ext) => `**/*.${ext.replace(/[a-z]/g, (c) => `[${c}${c.toUpperCase()}]`)}`),
-    ignores: ["src/styles/tokens.css"],
+    ignores: ["src/app/globals.css"],
     plugins: { css },
     language: "css/css",
     languageOptions: { customSyntax: tailwind4, tolerant: true },
     rules: {
       "no-restricted-syntax": [
         "error",
-        { selector: "StyleSheet", message: "src/styles/tokens.css is the only stylesheet. Style with its tokens' utility classes; a new token goes in that file, which its owner signs." },
+        { selector: "StyleSheet", message: "src/app/globals.css is the only stylesheet. Style with its tokens' utility classes; a new token goes in that file, which its owner signs." },
       ],
     },
   },
   // Parsed without tolerance, so a token file Tailwind cannot read fails lint.
   {
-    files: ["src/styles/tokens.css"],
+    files: ["src/app/globals.css"],
     plugins: { css },
     language: "css/css",
     languageOptions: { customSyntax: tailwind4 },
