@@ -22,7 +22,39 @@ for (const entry of exceptions) {
 const allow = exceptions.map((entry) => entry.class);
 
 const tokenPath = "Use a token class; a new token goes in src/styles/tokens.css, which its owner signs.";
+// Components: an element with a look of its own comes from src/components/ui, which design signs.
+const componentSyntax = [
+  {
+    selector: "JSXOpeningElement[name.name=/^(button|textarea|select|dialog)$/]",
+    message: "Use the component from src/components/ui (Button, Textarea, Dialog). A new component goes in that folder, which its owner signs.",
+  },
+  {
+    // A hidden input has no look.
+    selector: "JSXOpeningElement[name.name='input']:not(:has(JSXAttribute[name.name='type'][value.value='hidden']))",
+    message: "Use the component from src/components/ui (Input, Checkbox, Swatch). A new component goes in that folder, which its owner signs.",
+  },
+];
 const importSources = ["ImportDeclaration", "ImportExpression", "ExportAllDeclaration", "ExportNamedDeclaration"].map((type) => `${type} > Literal.source`);
+
+const tokenSyntax = [
+  {
+    selector: ":matches(JSXAttribute[name.name=/^(dangerouslySetInnerHTML|srcDoc)$/], Property[key.name=/^(dangerouslySetInnerHTML|srcDoc)$/])",
+    message: `Markup written as a string escapes the token rules; render it as JSX. ${tokenPath}`,
+  },
+  {
+    selector: "JSXOpeningElement[name.name='link'] JSXAttribute[name.name='rel'] :matches(Literal[value=/stylesheet/i], TemplateElement[value.raw=/stylesheet/i])",
+    message: `src/styles/tokens.css is the only stylesheet. ${tokenPath}`,
+  },
+  ...importSources.flatMap((source) => [
+    { selector: `${source}[value=/\\.(css|scss|sass|less|pcss|styl)$/i]:not([value='@/styles/tokens.css'])`, message: `src/styles/tokens.css is the only stylesheet. ${tokenPath}` },
+    { selector: `${source}[value=/^tailwindcss(\\/|$)/]`, message: `Tailwind's default palette is switched off. ${tokenPath}` },
+    { selector: `${source}[value=/\\.(test|spec)(\\.|$)/]`, message: "Test files skip the token rules, so app code may not import one." },
+  ]),
+  {
+    selector: "ImportDeclaration[specifiers.length=0]:not([source.value='@/styles/tokens.css'])",
+    message: `A bare import can load a package's stylesheet, and src/styles/tokens.css is the only one. ${tokenPath}`,
+  },
+];
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -67,25 +99,15 @@ const eslintConfig = defineConfig([
       "shadcn/require-static-classes": "error",
       "no-restricted-syntax": [
         "error",
-        {
-          selector: ":matches(JSXAttribute[name.name=/^(dangerouslySetInnerHTML|srcDoc)$/], Property[key.name=/^(dangerouslySetInnerHTML|srcDoc)$/])",
-          message: `Markup written as a string escapes the token rules; render it as JSX. ${tokenPath}`,
-        },
-        {
-          selector: "JSXOpeningElement[name.name='link'] JSXAttribute[name.name='rel'] :matches(Literal[value=/stylesheet/i], TemplateElement[value.raw=/stylesheet/i])",
-          message: `src/styles/tokens.css is the only stylesheet. ${tokenPath}`,
-        },
-        ...importSources.flatMap((source) => [
-          { selector: `${source}[value=/\\.(css|scss|sass|less|pcss|styl)$/i]:not([value='@/styles/tokens.css'])`, message: `src/styles/tokens.css is the only stylesheet. ${tokenPath}` },
-          { selector: `${source}[value=/^tailwindcss(\\/|$)/]`, message: `Tailwind's default palette is switched off. ${tokenPath}` },
-          { selector: `${source}[value=/\\.(test|spec)(\\.|$)/]`, message: "Test files skip the token rules, so app code may not import one." },
-        ]),
-        {
-          selector: "ImportDeclaration[specifiers.length=0]:not([source.value='@/styles/tokens.css'])",
-          message: `A bare import can load a package's stylesheet, and src/styles/tokens.css is the only one. ${tokenPath}`,
-        },
+        ...componentSyntax,
+        ...tokenSyntax,
       ],
     },
+  },
+  // The components themselves are built from the raw elements.
+  {
+    files: ["src/components/ui/**"],
+    rules: { "no-restricted-syntax": ["error", ...tokenSyntax] },
   },
   // UI tokens: src/styles/tokens.css is the only stylesheet.
   {

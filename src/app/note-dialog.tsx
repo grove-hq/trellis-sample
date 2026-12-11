@@ -6,8 +6,10 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import { createNote, deleteNote, updateNote } from "@/app/actions";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { Swatch } from "@/components/ui/swatch";
 import { Textarea } from "@/components/ui/textarea";
 import type { Note } from "@/db/tenant-db";
 import { noteColorClass, noteColors } from "@/lib/note-colors";
@@ -42,27 +44,10 @@ export function NoteDialog({ note, children }: { note?: Note; children: ReactNod
           <fieldset className="flex items-center gap-2">
             <legend className="sr-only">Color</legend>
             {noteColors.map((name) => (
-              <label
-                key={name}
-                title={name}
-                className={cn(
-                  "size-7 cursor-pointer rounded-full border border-input has-checked:ring-2 has-checked:ring-ring has-focus-visible:ring-2 has-focus-visible:ring-ring",
-                  noteColorClass[name],
-                )}
-              >
-                <input
-                  type="radio"
-                  name="color"
-                  value={name}
-                  checked={color === name}
-                  onChange={() => setColor(name)}
-                  className="sr-only"
-                />
-                <span className="sr-only">{name}</span>
-              </label>
+              <Swatch key={name} name="color" color={name} checked={color === name} onChange={() => setColor(name)} />
             ))}
             <label className="ml-auto inline-flex cursor-pointer items-center gap-2 text-sm">
-              <input type="checkbox" name="pinned" defaultChecked={note?.pinned} className="size-4 accent-primary" />
+              <Checkbox name="pinned" defaultChecked={note?.pinned} />
               <Pin className="size-4" />
               Pin
             </label>

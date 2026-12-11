@@ -18,9 +18,10 @@ next.config.*                       @robertyates
 # Tenant isolation: the one file that opens the database. Any ESLint config, at any depth, holds its fence, the UI token rules and the baseline.
 /src/db/tenant-db.ts                @robertyates
 eslint.config.*                     @robertyates
-# UI tokens: the token set and its named exceptions, owned by design, and the file that tells lint where the tokens are.
+# The look and feel, owned by design: the token set, its named exceptions and the components. Then the file that tells lint where the tokens are.
 /src/styles/tokens.css              @kathryn-stack @robertyates
 /src/styles/token-exceptions.json   @kathryn-stack @robertyates
+/src/components/ui/                 @kathryn-stack @robertyates
 /components.json                    @robertyates
 # Build and tool config: each can change what the build emits or what a check runs. Listed by every name the tool reads, so a sibling file cannot take over.
 babel.config.*                      @robertyates
