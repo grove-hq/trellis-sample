@@ -45,13 +45,13 @@ The database is SQLite in memory. It is created and seeded with demo data from `
 
 One design system styles the app, and code that uses it stays within its tokens. Those are two guarantees, and different things hold them.
 
-The design system is `src/styles/tokens.css`: Tailwind's spacing and type scales, with its default palette switched off and the app's own colors and radii in its place. The components in `src/components/ui` are built from those tokens and fix how they are put together: a button's height, padding and states. Design owns the token file and the components, and signs every change to either.
+The design system is `src/app/globals.css`: Tailwind's spacing and type scales, with its default palette switched off and the app's own colors and radii in its place. The components in `src/components/ui` are built from those tokens and fix how they are put together: a button's height, padding and states. Design owns the token file and the components, and signs every change to either.
 
 #### Only the design system styles the app
 
 Nothing sets a color or a size on the page except through the token file.
 
-- `src/styles/tokens.css` is the only stylesheet. `eslint.config.mjs` fails on any other, whether a file, an import or a `<link>`. It also fails on a `<style>` element, an inline style that sets a property, markup written as a string, and an import of Tailwind's default palette.
+- `src/app/globals.css` is the only stylesheet. `eslint.config.mjs` fails on any other, whether a file, an import or a `<link>`. It also fails on a `<style>` element, an inline style that sets a property, markup written as a string, and an import of Tailwind's default palette.
 - `postcss.config.mjs` and the rest of the build config are in the frame, since a plugin added there could write CSS of its own.
 - `src/app/not-found.tsx` replaces Next's built-in 404 page, which carries its own colors.
 

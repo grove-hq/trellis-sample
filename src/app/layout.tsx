@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "@/styles/tokens.css";
+import "@/app/globals.css";
 
 export const metadata: Metadata = {
   title: "Notes · Trellis sample",
