@@ -19,7 +19,7 @@ next.config.*                       @robertyates
 /src/db/tenant-db.ts                @robertyates
 eslint.config.*                     @robertyates
 # The look and feel, owned by design: the token set, its named exceptions and the components. Then the file that tells lint where the tokens are.
-/src/styles/tokens.css              @kathryn-stack @robertyates
+/src/app/globals.css                @kathryn-stack @robertyates
 /src/styles/token-exceptions.json   @kathryn-stack @robertyates
 /src/components/ui/                 @kathryn-stack @robertyates
 /components.json                    @robertyates
